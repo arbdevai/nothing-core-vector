@@ -1,12 +1,20 @@
 # Nothing Core (Vector) — STATE
 
-## Current status (2026-12-03)
+## Current status (2026-12-03 ~13:30 WIB)
 
-- v1.0.0 source complete in `~/workspace/nothing-launcher-port/core/vector/`.
-- Repo: `arbdevai/nothing-core-vector` (to be created via PAT).
-- CI: `.github/workflows/build.yml` (APK + module zip, release on
-  `Release v*` commits).
-- Status: NOT yet pushed / NOT yet built in CI.
+- v1.0.0 BUILT + VERIFIED. Commit `99cc39ae` ("Release v1.0.0").
+- Repo: `arbdevai/nothing-core-vector` (public, main).
+- CI run 47049987850: SUCCESS, all 15 steps green on the first build.
+- Release v1.0.0 published with the APK + module zip.
+- APK verified: `com.nothing.proxy`, minSdk 33, targetSdk 34, v2-signed,
+  cert SHA-256 `c4f72324...ffa2b8`; all framework classes present with
+  dex-verified signatures. Module zip verified (`unzip -t` clean, APK ==
+  jar == standalone APK by SHA-256, allowlist matches the manifest).
+- NOT flashed, NOT installed, NOT delivered to the user. Full evidence in
+  `BUILD-REPORT.md` (work dir, not in the repo tree).
+- Unverified until flashed: `deviceGoToSleep` locking the screen,
+  `addDexPath` injection, Weather/Widgets/Wallpaper launching,
+  feature-check behaviour change, Vector scope step.
 
 ## Decisions (with reasons)
 
