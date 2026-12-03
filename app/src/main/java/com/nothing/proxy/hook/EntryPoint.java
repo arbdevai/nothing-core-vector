@@ -73,8 +73,7 @@ public class EntryPoint implements IXposedHookLoadPackage {
             "com.nothing.hearthstone",
             "com.nothing.cardservice",
             "com.nothing.proxy",
-            "com.sunbird.apps.nothing",
-            "com.nothing.wallpaper"
+            "com.sunbird.apps.nothing"
     ));
 
     @Override

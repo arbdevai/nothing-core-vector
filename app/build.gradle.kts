@@ -11,8 +11,8 @@ android {
         minSdk = 33
         targetSdk = 34
         // Canonical versionCode: MAJOR * 10000 + MINOR * 100 + PATCH.
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
     }
 
     signingConfigs {
