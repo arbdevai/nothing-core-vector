@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nothing Core (Vector) — package com.nothing.proxy.
+
+  A privileged system app that provides the missing Nothing OS framework
+  classes and the Nothing proxy service to every com.nothing.* app on the
+  device (via the Vector/Xposed hook in com.nothing.proxy.hook.EntryPoint,
+  which injects a copy of this APK as /system/framework/not-a-framework.jar
+  into each Nothing app's classloader).
+
+  No launcher activity: this APK has no UI. It only hosts NothingService
+  and the framework classes.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed by NothingService.deviceGoToSleep (PowerManager.goToSleep).
+         signature|privileged: granted via the privapp-permissions XML in
+         the Magisk module (this APK is installed as a priv-app). -->
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name">
+
+        <!-- Xposed / Vector module declaration (classic API 82). -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="Nothing framework core for Vector: provides the missing Nothing OS framework classes (AppTracking, onlineconfig, NtFeaturesUtils) and the Nothing proxy service to every com.nothing.* app." />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+
+        <!-- The proxy service the launcher binds to:
+             Intent action com.nothing.proxy.bind_nothing_service,
+             component com.nothing.proxy.NothingService (see the launcher's
+             NothingOSCore, j5/a.smali). Exported so other apps can bind. -->
+        <service
+            android:name="com.nothing.proxy.NothingService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.nothing.proxy.bind_nothing_service" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

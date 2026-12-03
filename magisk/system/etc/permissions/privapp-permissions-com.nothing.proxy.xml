@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Privileged-permission allowlist for the Nothing Core priv-app
+  (com.nothing.proxy).
+
+  Covers every signature|privileged permission declared in the core APK's
+  manifest. The only one is DEVICE_POWER, needed by
+  NothingService.deviceGoToSleep (PowerManager.goToSleep).
+  Generated from the APK manifest; see BUILD-REPORT.md for the
+  manifest-vs-XML check.
+-->
+<permissions>
+    <privapp-permissions package="com.nothing.proxy">
+        <permission name="android.permission.DEVICE_POWER"/>
+    </privapp-permissions>
+</permissions>
