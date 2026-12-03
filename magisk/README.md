@@ -1,4 +1,4 @@
-# Nothing Core (Vector) — Magisk module v1.0.2
+# Nothing Core (Vector) — Magisk module v1.0.3
 
 Provides the missing Nothing OS framework classes and the Nothing proxy
 service to every `com.nothing.*` app on the phone, so the official Nothing
@@ -23,7 +23,7 @@ Two pieces, both installed systemlessly by this module:
    classic Xposed API 82) injects this jar into every `com.nothing.*`
    app's classloader with `BaseDexClassLoader.addDexPath` at package load,
    so `AppTracking`, `ConfigGrabber`, `ConfigObserver`, `NtFeaturesUtils`,
-   `EventObserver` and `INothingService` become visible to those apps. This is per-app
+   `EventObserver`, `NtWindowManager` and `INothingService` become visible to those apps. This is per-app
    dex injection — the boot classpath and boot image are untouched.
 
 The hook also spoofs `Build.MANUFACTURER=nothing` / `Build.MODEL=A065`
